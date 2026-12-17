@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NAWFALPIXEL</title>
+<style>
+* { box-sizing:border-box }
+body {
+  margin:0;
+  background:#eee;
+  color:#222;
+  font-family:Arial,sans-serif;
+}
+header {
+  background:#222;
+  color:white;
+  padding:24px 12px;
+  text-align:center;
+}
+header h1 { margin:0;font-size:30px }
+header p { color:#ccc }
+main {
+  max-width:850px;
+  margin:20px auto;
+  padding:12px;
+}
+.panel {
+  background:white;
+  padding:16px;
+  border:2px solid #222;
+  margin-bottom:16px;
+}
+#wall {
+  display:grid;
+  grid-template-columns:repeat(20,1fr);
+  gap:2px;
+  background:#aaa;
+  padding:3px;
+}
+.cell {
+  aspect-ratio:1;
+  background:white;
+  border:0;
+  padding:0;
+  cursor:pointer;
+}
+.cell.selected { background:#ffcc00 }
+.cell.reserved { background:#3498db }
+button {
+  padding:12px;
+  border:2px solid #222;
+  background:#ffcc00;
+  font-weight:bold;
+  cursor:pointer;
+}
+input { padding:10px;max-width:100% }
+footer {
+  text-align:center;
+  padding:20px;
+  color:#666;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>NAWFALPIXEL</h1>
+  <p>THE INTERNET PIXEL AD MARKET</p>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>PIXEL AD WALL</h2>
+    <p>Select a white square to preview your ad space.</p>
+    <div id="wall"></div>
+  </section>
+
+  <section class="panel">
+    <h2>AD MARKETPLACE</h2>
+    <p>Selected blocks: <b id="count">0</b></p>
+    <p>Demo price: RM <b id="price">0.00</b></p>
+    <label>Ad name:</label><br><br>
+    <input id="adname" maxlength="30"
+      placeholder="Your brand name">
+    <br><br>
+    <button onclick="preview()">PREVIEW AD</button>
+    <p id="message">No advertisement submitted.</p>
+  </section>
+</main>
+
+<footer>
+  NAWFALPIXEL © 2026 | Classic Pixel Edition
+</footer>
+
+<script>
+const wall=document.getElementById("wall");
+const count=document.getElementById("count");
+const price=document.getElementById("price");
+const selected=new Set();
+
+for(let i=0;i<400;i++){
+  const cell=document.createElement("button");
+  cell.className="cell";
+  cell.setAttribute("aria-label","Pixel "+(i+1));
+  cell.onclick=()=>{
+    if(cell.classList.contains("reserved")) return;
+    if(selected.has(i)){
+      selected.delete(i);
+      cell.classList.remove("selected");
+    }else{
+      selected.add(i);
+      cell.classList.add("selected");
+    }
+    update();
+  };
+  wall.appendChild(cell);
+}
+
+function update(){
+  count.textContent=selected.size;
+  price.textContent=(selected.size*0.10).toFixed(2);
+}
+
+function preview(){
+  const name=document.getElementById("adname").value.trim();
+  const message=document.getElementById("message");
+  if(!name || selected.size===0){
+    message.textContent="Choose pixels and enter an ad name.";
+    return;
+  }
+  message.textContent=
+    "DEMO PREVIEW: "+name+" | "+selected.size+
+    " pixels | RM "+(selected.size*.10).toFixed(2)+
+    ". Not a real booking.";
+}
+</script>
+</body>
+</html>
