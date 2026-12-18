@@ -3,137 +3,137 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NAWFALPIXEL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAWFPixel AD MARKET</title>
 <style>
-* { box-sizing:border-box }
-body {
-  margin:0;
-  background:#eee;
-  color:#222;
-  font-family:Arial,sans-serif;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#111;color:#eee;
+ font-family:monospace;text-align:center
 }
-header {
-  background:#222;
-  color:white;
-  padding:24px 12px;
-  text-align:center;
+header{
+ background:#222;padding:25px 10px;
+ border-bottom:3px solid #ffcc00
 }
-header h1 { margin:0;font-size:30px }
-header p { color:#ccc }
-main {
-  max-width:850px;
-  margin:20px auto;
-  padding:12px;
+h1{color:#ffcc00;font-size:32px}
+main{padding:20px 12px}
+.stats{color:#aaa;margin:15px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(10,1fr);
+ gap:3px;max-width:420px;margin:25px auto
 }
-.panel {
-  background:white;
-  padding:16px;
-  border:2px solid #222;
-  margin-bottom:16px;
+.pixel{
+ aspect-ratio:1;background:#333;
+ border:1px solid #555;cursor:pointer
 }
-#wall {
-  display:grid;
-  grid-template-columns:repeat(20,1fr);
-  gap:2px;
-  background:#aaa;
-  padding:3px;
+.pixel.selected{background:#ffcc00}
+.pixel.sold{background:#168b60;cursor:not-allowed}
+button{
+ background:#ffcc00;color:#111;
+ border:0;padding:13px 20px;
+ font-weight:bold;cursor:pointer
 }
-.cell {
-  aspect-ratio:1;
-  background:white;
-  border:0;
-  padding:0;
-  cursor:pointer;
+input{
+ width:100%;padding:12px;margin:7px 0;
+ background:#222;color:white;border:1px solid #555
 }
-.cell.selected { background:#ffcc00 }
-.cell.reserved { background:#3498db }
-button {
-  padding:12px;
-  border:2px solid #222;
-  background:#ffcc00;
-  font-weight:bold;
-  cursor:pointer;
+#booking{
+ max-width:400px;margin:25px auto;
+ border:1px solid #555;padding:18px
 }
-input { padding:10px;max-width:100% }
-footer {
-  text-align:center;
-  padding:20px;
-  color:#666;
-}
+footer{padding:25px;color:#888}
 </style>
 </head>
 <body>
-
 <header>
-  <h1>NAWFALPIXEL</h1>
-  <p>THE INTERNET PIXEL AD MARKET</p>
+<h1>NAWFPixel</h1>
+<p>THE CLASSIC PIXEL AD MARKET</p>
 </header>
 
 <main>
-  <section class="panel">
-    <h2>PIXEL AD WALL</h2>
-    <p>Select a white square to preview your ad space.</p>
-    <div id="wall"></div>
-  </section>
+<h2>OWN YOUR PIXEL SPACE.</h2>
+<p>Choose your pixel. Promote your brand.</p>
 
-  <section class="panel">
-    <h2>AD MARKETPLACE</h2>
-    <p>Selected blocks: <b id="count">0</b></p>
-    <p>Demo price: RM <b id="price">0.00</b></p>
-    <label>Ad name:</label><br><br>
-    <input id="adname" maxlength="30"
-      placeholder="Your brand name">
-    <br><br>
-    <button onclick="preview()">PREVIEW AD</button>
-    <p id="message">No advertisement submitted.</p>
-  </section>
+<div class="stats">
+Available: <span id="available">100</span> |
+Selected: <span id="count">0</span>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<h3>Total: RM<span id="total">0</span></h3>
+<p>RM1 per pixel (sample price)</p>
+
+<div id="booking">
+<h3>RESERVE YOUR PIXELS</h3>
+<input id="name" placeholder="Your name">
+<input id="brand" placeholder="Brand name">
+<input id="link" placeholder="Website URL (optional)">
+<button onclick="reserve()">SUBMIT REQUEST</button>
+<p id="message"></p>
+</div>
 </main>
 
-<footer>
-  NAWFALPIXEL © 2026 | Classic Pixel Edition
-</footer>
+<footer>© 2026 NAWFPixel AD MARKET</footer>
 
 <script>
-const wall=document.getElementById("wall");
-const count=document.getElementById("count");
-const price=document.getElementById("price");
+const grid=document.getElementById("grid");
 const selected=new Set();
+const sold=new Set();
 
-for(let i=0;i<400;i++){
-  const cell=document.createElement("button");
-  cell.className="cell";
-  cell.setAttribute("aria-label","Pixel "+(i+1));
-  cell.onclick=()=>{
-    if(cell.classList.contains("reserved")) return;
-    if(selected.has(i)){
-      selected.delete(i);
-      cell.classList.remove("selected");
-    }else{
-      selected.add(i);
-      cell.classList.add("selected");
-    }
-    update();
-  };
-  wall.appendChild(cell);
+for(let i=0;i<100;i++){
+ const p=document.createElement("div");
+ p.className="pixel";
+ p.onclick=()=>{
+  if(sold.has(i))return;
+  if(selected.has(i)){
+   selected.delete(i);
+   p.classList.remove("selected");
+  }else{
+   selected.add(i);
+   p.classList.add("selected");
+  }
+  update();
+ };
+ grid.appendChild(p);
 }
 
 function update(){
-  count.textContent=selected.size;
-  price.textContent=(selected.size*0.10).toFixed(2);
+ document.getElementById("count").textContent=selected.size;
+ document.getElementById("total").textContent=selected.size;
+ document.getElementById("available").textContent=100-sold.size;
 }
 
-function preview(){
-  const name=document.getElementById("adname").value.trim();
-  const message=document.getElementById("message");
-  if(!name || selected.size===0){
-    message.textContent="Choose pixels and enter an ad name.";
-    return;
-  }
-  message.textContent=
-    "DEMO PREVIEW: "+name+" | "+selected.size+
-    " pixels | RM "+(selected.size*.10).toFixed(2)+
-    ". Not a real booking.";
+function reserve(){
+ const name=document.getElementById("name").value.trim();
+ const brand=document.getElementById("brand").value.trim();
+ const link=document.getElementById("link").value.trim();
+
+ if(!name||!brand||selected.size===0){
+  document.getElementById("message").textContent=
+  "Please enter your name, brand and select pixels.";
+  return;
+ }
+
+ if(link && !/^https?:\/\//i.test(link)){
+  document.getElementById("message").textContent=
+  "Please enter a valid URL starting with https://";
+  return;
+ }
+
+ const ids=[...selected].map(i=>i+1);
+ const subject=encodeURIComponent("NAWFPixel Reservation");
+ const body=encodeURIComponent(
+  "Name: "+name+"\nBrand: "+brand+
+  "\nWebsite: "+link+"\nPixel IDs: "+ids.join(", ")+
+  "\nTotal: RM"+selected.size
+ );
+
+ document.getElementById("message").textContent=
+ "Request prepared! Email the details to the site owner.";
+
+ window.location.href="mailto:?subject="+subject+"&body="+body;
 }
 </script>
 </body>
