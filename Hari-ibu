@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Hari Ibu ❤️</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#ff9aaf,#ffd6e2,#fff0f5);
+  overflow: hidden;
+  text-align: center;
+}
+.card {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 420px;
+  padding: 35px 22px;
+  border-radius: 28px;
+  background: rgba(255,255,255,.85);
+  box-shadow: 0 15px 45px #d94e7860;
+  animation: appear 1.5s ease;
+}
+h1 {
+  color: #e84c7a;
+  font-size: 32px;
+}
+.flower {
+  font-size: 65px;
+  animation: float 3s infinite ease-in-out;
+}
+p {
+  color: #824052;
+  line-height: 1.8;
+  font-size: 16px;
+}
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 25px;
+  background: #ec5481;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+button:hover { background: #d83265; }
+#message {
+  display: none;
+  color: #d83265;
+  font-weight: bold;
+  margin-top: 20px;
+}
+.heart {
+  position: absolute;
+  bottom: -30px;
+  animation: rise 7s linear infinite;
+  opacity: .7;
+}
+@keyframes float {
+  50% { transform: translateY(-12px) rotate(5deg); }
+}
+@keyframes appear {
+  from {opacity:0; transform:scale(.8);}
+  to {opacity:1; transform:scale(1);}
+}
+@keyframes rise {
+  to {transform:translateY(-110vh) rotate(360deg); opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="flower">💐</div>
+  <h1>Selamat Hari Ibu!</h1>
+  <p>
+    Untuk ibu tersayang ❤️<br>
+    Terima kasih kerana sentiasa menyayangi,
+    menjaga dan berkorban untuk saya.
+  </p>
+  <p>
+    Ibu adalah insan paling istimewa
+    dalam hidup saya.
+  </p>
+  <button onclick="showLove()">Klik untuk kejutan ❤️</button>
+  <div id="message">
+    I LOVE YOU MOM! ❤️<br>
+    Semoga ibu sentiasa bahagia dan sihat.
+    <br>Daripada anakmu 💗
+  </div>
+</div>
+
+<script>
+function showLove() {
+  document.getElementById("message").style.display = "block";
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = ["❤️","💕","🌸","💗"][Math.floor(Math.random()*4)];
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (15+Math.random()*25)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),7000);
+}
+setInterval(createHeart,500);
+</script>
+
+</body>
+</html>
